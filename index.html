@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator & Nota Ringkas</title>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            width: 90%;
+            max-width: 320px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* Styling Kalkulator */
+        #skrin-kalkulator {
+            width: 100%;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            padding: 5px 10px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .btn-grid button {
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #e2e8f0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-grid .operator {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-grid .sama-dengan {
+            background-color: #22c55e;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .btn-grid .padam {
+            background-color: #ef4444;
+            color: white;
+            grid-column: span 2;
+        }
+
+        /* Styling Nota */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            resize: none;
+        }
+
+        .btn-simpan {
+            width: 100%;
+            padding: 10px;
+            background-color: #0f172a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #status-nota {
+            font-size: 12px;
+            color: #16a34a;
+            margin-top: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bahagian 1: Kalkulator -->
+    <div class="box">
+        <h2>Kalkulator Ringkas</h2>
+        <input type="text" id="skrin-kalkulator" readonly placeholder="0">
+        
+        <div class="btn-grid">
+            <button class="padam" onclick="padamKalkulator()">C</button>
+            <button class="operator" onclick="taipAngka('/')">/</button>
+            <button class="operator" onclick="taipAngka('*')">*</button>
+
+            <button onclick="taipAngka('7')">7</button>
+            <button onclick="taipAngka('8')">8</button>
+            <button onclick="taipAngka('9')">9</button>
+            <button class="operator" onclick="taipAngka('-')">-</button>
+
+            <button onclick="taipAngka('4')">4</button>
+            <button onclick="taipAngka('5')">5</button>
+            <button onclick="taipAngka('6')">6</button>
+            <button class="operator" onclick="taipAngka('+')">+</button>
+
+            <button onclick="taipAngka('1')">1</button>
+            <button onclick="taipAngka('2')">2</button>
+            <button onclick="taipAngka('3')">3</button>
+            <button onclick="taipAngka('0')">0</button>
+
+            <button class="sama-dengan" onclick="kira()">=</button>
+        </div>
+    </div>
+
+    <!-- Bahagian 2: Nota Ringkas -->
+    <div class="box">
+        <h2>Nota Ringkas Saya</h2>
+        <textarea id="teks-nota" placeholder="Tulis nota anda di sini..."></textarea>
+        <button class="btn-simpan" onclick="simpanNota()">Simpan Nota</button>
+        <div id="status-nota"></div>
+    </div>
+
+    <script>
+        // Logik Kalkulator
+        let skrin = document.getElementById("skrin-kalkulator");
+
+        function taipAngka(nilai) {
+            skrin.value += nilai;
+        }
+
+        function padamKalkulator() {
+            skrin.value = "";
+        }
+
+        function kira() {
+            try {
+                // Function Function() digunakan untuk mengira operasi matematik secara selamat
+                skrin.value = Function('"use strict"; return (' + skrin.value + ')')();
+            } catch (error) {
+                skrin.value = "Ralat";
+            }
+        }
+
+        // Logik Nota Ringkas + localStorage
+        let kotakNota = document.getElementById("teks-nota");
+        let statusNota = document.getElementById("status-nota");
+
+        // Semak jika ada nota yang telah disimpan sebelum ini semasa aplikasi dibuka
+        window.onload = function() {
+            let notaTersimpan = localStorage.getItem("notaPengguna");
+            if (notaTersimpan) {
+                kotakNota.value = notaTersimpan;
+            }
+        };
+
+        function simpanNota() {
+            // Simpan isi teks ke dalam memori telefon (localStorage)
+            localStorage.setItem("notaPengguna", kotakNota.value);
+            statusNota.innerText = "Nota berjaya disimpan!";
+            
+            setTimeout(() => {
+                statusNota.innerText = "";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
